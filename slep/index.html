@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDEA - SLEP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            height: calc(100vh - 40px);
+        }
+
+        /* SIDEBAR IZQUIERDO */
+        .sidebar {
+            background-color: #0d2847;
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo-section {
+            position: relative;
+        }
+
+        .logo {
+            color: white;
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: 15px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4757 0%, #ff6b7a 50%, #ff4757 100%);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            color: #8fa3bf;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .navigation-section {
+            margin-bottom: 40px;
+        }
+
+        .tab-container {
+            background-color: #1a3a5c;
+            border-radius: 50px;
+            padding: 8px;
+            display: flex;
+            gap: 8px;
+            border: 2px solid #2a4d6f;
+            position: relative;
+        }
+
+        .tab-slider {
+            position: absolute;
+            background-color: white;
+            border-radius: 40px;
+            height: calc(100% - 16px);
+            top: 8px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            z-index: 1;
+            left: 8px;
+            width: calc(50% - 12px);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background-color: transparent;
+            color: #8fa3bf;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tab:hover {
+            color: #b8c5d6;
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            color: #0d2847;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        .user-info {
+            display: inline-block;
+        }
+
+        .user-name {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .user-role {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #0d2847;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ÁREA DE CONTENIDO DERECHA */
+        .content-area {
+            flex: 1;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .news-header {
+            border-bottom: 3px solid #0d2847;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .news-header h1 {
+            color: #0d2847;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .news-header .date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .news-article {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .news-article:last-child {
+            border-bottom: none;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .article-category {
+            display: inline-block;
+            background-color: #ff4757;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .article-title {
+            color: #0d2847;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .article-content {
+            color: #444;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .article-link {
+            display: inline-block;
+            color: #1e3c72;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: color 0.3s;
+        }
+
+        .article-link:hover {
+            color: #ff4757;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content-area {
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 56px;
+                letter-spacing: 10px;
+            }
+
+            .tab {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+
+            .news-header h1 {
+                font-size: 28px;
+            }
+
+            .article-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- SIDEBAR IZQUIERDO -->
+        <div class="sidebar">
+            <div class="header">
+                <div class="logo-section">
+                    <h1 class="logo">IDEA</h1>
+                    <p class="subtitle">Inteligencia de Datos<br>Escuelas y Analítica<br>para la Educación Pública</p>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <div class="tab-container" id="tabContainer">
+                    <div class="tab-slider" id="tabSlider"></div>
+                    <button class="tab active" onclick="window.location.href='/slep/'">SLEP</button>
+                    <button class="tab" onclick="window.location.href='/dep/'">DEP</button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="user-info">
+                    <p class="user-name">Rodrigo Medel</p>
+                    <span class="user-role">Admin DEP</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÁREA DE CONTENIDO DERECHA -->
+        <div class="content-area">
+            <div class="news-header">
+                <h1>Servicios Locales de Educación Pública</h1>
+                <p class="date">Actualizado: 10 de Noviembre, 2025</p>
+            </div>
+
+            <article class="news-article">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800" alt="Educación Pública" class="article-image">
+                <span class="article-category">SLEP</span>
+                <h2 class="article-title">Nuevas Políticas de Gestión Educativa en los SLEP</h2>
+                <p class="article-meta">Por Ministerio de Educación • 8 de Noviembre, 2025</p>
+                <p class="article-content">
+                    Los Servicios Locales de Educación Pública han implementado nuevas estrategias de gestión que buscan mejorar la calidad educativa en las comunidades locales. Estas medidas incluyen mayor autonomía administrativa, incremento en recursos pedagógicos y fortalecimiento de la formación docente continua.
+                </p>
+                <a href="#" class="article-link">Leer más →</a>
+            </article>
+
+            <article class="news-article">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800" alt="Aulas SLEP" class="article-image">
+                <span class="article-category">SLEP</span>
+                <h2 class="article-title">Infraestructura Educativa: Inversión Récord en 2025</h2>
+                <p class="article-meta">Por Equipo IDEA • 5 de Noviembre, 2025</p>
+                <p class="article-content">
+                    El gobierno anuncia inversión histórica en infraestructura para los establecimientos educacionales bajo administración SLEP. El plan contempla renovación de aulas, implementación de tecnología educativa y mejoramiento de espacios deportivos y recreativos para más de 500 escuelas a nivel nacional.
+                </p>
+                <a href="#" class="article-link">Leer más →</a>
+            </article>
+
+            <article class="news-article">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800" alt="Estudiantes" class="article-image">
+                <span class="article-category">SLEP</span>
+                <h2 class="article-title">Resultados Positivos en Evaluaciones de Aprendizaje</h2>
+                <p class="article-meta">Por Agencia de Calidad • 2 de Noviembre, 2025</p>
+                <p class="article-content">
+                    Los últimos indicadores de calidad educativa muestran mejoras significativas en los establecimientos gestionados por SLEP. El aumento en los niveles de lectura y matemática refleja el impacto positivo de las políticas implementadas durante el último año académico.
+                </p>
+                <a href="#" class="article-link">Leer más →</a>
+            </article>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabSlider = document.getElementById('tabSlider');
+            const activeTab = document.querySelector('.tab.active');
+            
+            // Posicionar el slider en la pestaña activa al cargar
+            if (activeTab) {
+                const tabContainer = document.getElementById('tabContainer');
+                const tabRect = activeTab.getBoundingClientRect();
+                const containerRect = tabContainer.getBoundingClientRect();
+                const left = tabRect.left - containerRect.left - 8;
+                const width = tabRect.width;
+                
+                tabSlider.style.left = `${left}px`;
+                tabSlider.style.width = `${width}px`;
+            }
+        });
+    </script>
+</body>
+</html>

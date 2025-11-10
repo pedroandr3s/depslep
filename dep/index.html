@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDEA - DEP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            height: calc(100vh - 40px);
+        }
+
+        /* SIDEBAR IZQUIERDO */
+        .sidebar {
+            background-color: #0d2847;
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo-section {
+            position: relative;
+        }
+
+        .logo {
+            color: white;
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: 15px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4757 0%, #ff6b7a 50%, #ff4757 100%);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            color: #8fa3bf;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .navigation-section {
+            margin-bottom: 40px;
+        }
+
+        .tab-container {
+            background-color: #1a3a5c;
+            border-radius: 50px;
+            padding: 8px;
+            display: flex;
+            gap: 8px;
+            border: 2px solid #2a4d6f;
+            position: relative;
+        }
+
+        .tab-slider {
+            position: absolute;
+            background-color: white;
+            border-radius: 40px;
+            height: calc(100% - 16px);
+            top: 8px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            z-index: 1;
+            right: 8px;
+            width: calc(50% - 12px);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background-color: transparent;
+            color: #8fa3bf;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tab:hover {
+            color: #b8c5d6;
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            color: #0d2847;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        .user-info {
+            display: inline-block;
+        }
+
+        .user-name {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .user-role {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #0d2847;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ÁREA DE CONTENIDO DERECHA */
+        .content-area {
+            flex: 1;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .news-header {
+            border-bottom: 3px solid #0d2847;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .news-header h1 {
+            color: #0d2847;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .news-header .date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .news-article {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .news-article:last-child {
+            border-bottom: none;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .article-category {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #0d2847;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .article-title {
+            color: #0d2847;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .article-content {
+            color: #444;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .article-link {
+            display: inline-block;
+            color: #1e3c72;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: color 0.3s;
+        }
+
+        .article-link:hover {
+            color: #ff4757;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content-area {
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 56px;
+                letter-spacing: 10px;
+            }
+
+            .tab {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+
+            .news-header h1 {
+                font-size: 28px;
+            }
+
+            .article-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- SIDEBAR IZQUIERDO -->
+        <div class="sidebar">
+            <div class="header">
+                <div class="logo-section">
+                    <h1 class="logo">IDEA</h1>
+                    <p class="subtitle">Inteligencia de Datos<br>Escuelas y Analítica<br>para la Educación Pública</p>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <div class="tab-container" id="tabContainer">
+                    <div class="tab-slider" id="tabSlider"></div>
+                    <button class="tab" onclick="window.location.href='/slep/'">SLEP</button>
+                    <button class="tab active" onclick="window.location.href='/dep/'">DEP</button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="user-info">
+                    <p class="user-name">Rodrigo Medel</p>
+                    <span class="user-role">Admin DEP</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÁREA DE CONTENIDO DERECHA -->
+        <div class="content-area">
+            <div class="news-header">
+                <h1>Departamentos de Educación Municipal</h1>
+                <p class="date">Actualizado: 10 de Noviembre, 2025</p>
+            </div>
+
+            <article class="news-article">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800" alt="Educación Municipal" class="article-image">
+                <span class="article-category">DEP</span>
+                <h2 class="article-title">Modernización de la Gestión en Departamentos Municipales</h2>
+                <p class="article-meta">Por SUBDERE • 7 de Noviembre, 2025</p>
+                <p class="article-content">
+                    Los Departamentos de Educación Municipal avanzan en procesos de modernización tecnológica y administrativa. La implementación de sistemas digitales de gestión permite mayor eficiencia en la administración de recursos y mejora la comunicación entre establecimientos y autoridades locales.
+                </p>
+                <a href="#" class="article-link">Leer más →</a>
+            </article>
+
+            <article class="news-article">
+                <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=800" alt="Tecnología Educativa" class="article-image">
+                <span class="article-category">DEP</span>
+                <h2 class="article-title">Programa de Digitalización Alcanza 85% de Implementación</h2>
+                <p class="article-meta">Por Coordinación DEP • 4 de Noviembre, 2025</p>
+                <p class="article-content">
+                    El ambicioso programa de digitalización de los Departamentos de Educación Municipal alcanza un 85% de implementación a nivel nacional. Esta iniciativa incluye conectividad mejorada, plataformas de gestión académica y capacitación docente en herramientas digitales.
+                </p>
+                <a href="#" class="article-link">Leer más →</a>
+            </article>
+
+            <article class="news-article">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800" alt="Comunidad Educativa" class="article-image">
+                <span class="article-category">DEP</span>
+                <h2 class="article-title">Fortalecimiento de la Participación Comunitaria</h2>
+                <p class="article-meta">Por Red de DEP • 1 de Noviembre, 2025</p>
+                <p class="article-content">
+                    Nueva iniciativa busca fortalecer los vínculos entre los Departamentos de Educación Municipal y las comunidades escolares. El programa contempla la creación de consejos participativos, espacios de diálogo ciudadano y mecanismos de retroalimentación directa sobre políticas educativas locales.
+                </p>
+                <a href="#" class="article-link">Leer más →</a>
+            </article>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabSlider = document.getElementById('tabSlider');
+            const activeTab = document.querySelector('.tab.active');
+            
+            // Posicionar el slider en la pestaña activa al cargar
+            if (activeTab) {
+                const tabContainer = document.getElementById('tabContainer');
+                const tabRect = activeTab.getBoundingClientRect();
+                const containerRect = tabContainer.getBoundingClientRect();
+                const left = tabRect.left - containerRect.left - 8;
+                const width = tabRect.width;
+                
+                tabSlider.style.left = `${left}px`;
+                tabSlider.style.width = `${width}px`;
+            }
+        });
+    </script>
+</body>
+</html>
